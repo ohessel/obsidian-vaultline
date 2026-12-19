@@ -22,7 +22,7 @@ There is no release of Vaultline yet. Until there is one, build the plugin yours
 
 ### Manual install from a local build
 
-1. Install Node.js 22.18 or later.
+1. Install Node.js 24 or later.
 2. Get the code and build it:
 
    ```sh

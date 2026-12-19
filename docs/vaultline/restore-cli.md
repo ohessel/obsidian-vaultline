@@ -1,6 +1,6 @@
 # Restore and the command line
 
-The sync engine also runs as a command line tool on Node.js 22.18 or later. You can use it to back up, check the stored data, or get your files back without Obsidian.
+The sync engine also runs as a command line tool on Node.js 24 or later. You can use it to back up, check the stored data, or get your files back without Obsidian.
 
 ## Build and run
 
@@ -87,7 +87,7 @@ Run `node dist/coffer.js --help` for the full list, including branches, shared f
 
 Use this if you lost every device, or want a plain copy of your files. You need the storage details, a key that can read the bucket, and the passphrase.
 
-1. Build the tool (see above) on any computer with Node.js 22.18 or later.
+1. Build the tool (see above) on any computer with Node.js 24 or later.
 2. Write `coffer.json` as shown above. `vault` can point to an empty folder; it is not used by `export`.
 3. Set `COFFER_PASSPHRASE`, `COFFER_ACCESS_KEY` and `COFFER_SECRET_KEY`.
 4. Check access:
