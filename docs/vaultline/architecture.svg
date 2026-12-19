@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Vaultline architecture</title>
+  <desc id="d">Layers: clients (Obsidian plugin, command-line tool), core (sync engine, merge, repo, crypto, chunker and packer, retention, devices), stores (RemoteStore interface with S3 and WebDAV stores), and the remote bucket layout.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#475569"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#F38020"/></marker>
+  </defs>
+  <style>.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}</style>
+  <rect x="0" y="0" width="1200" height="1100" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="40" y="52" font-size="22" font-weight="700" fill="#0F172A">Architecture</text>
+  <text x="40" y="76" font-size="14" fill="#475569">Clients call a core with no Obsidian imports; stores move encrypted objects to the bucket.</text>
+
+  <text x="40" y="102" font-size="12" font-weight="700" letter-spacing="1" fill="#7C3AED">CLIENTS</text>
+  <rect x="40" y="112" width="620" height="112" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="58" y="138" font-size="16" font-weight="700" fill="#0F172A">Obsidian plugin</text>
+  <text class="m" x="58" y="158" font-size="12" fill="#475569">src/plugin</text>
+  <text x="58" y="180" font-size="13" fill="#0F172A">Settings, setup, status and Time Machine UI</text>
+  <text x="58" y="199" font-size="13" fill="#0F172A">HTTP through Obsidian requestUrl; secrets in SecretStorage</text>
+  <rect x="680" y="112" width="480" height="112" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="698" y="138" font-size="16" font-weight="700" fill="#0F172A">Command-line tool</text>
+  <text class="m" x="698" y="158" font-size="12" fill="#475569">src/node/cli.ts</text>
+  <text x="698" y="180" font-size="13" fill="#0F172A">Node.js: watch, status, export and more</text>
+  <text x="698" y="199" font-size="13" fill="#0F172A">Passphrase and keys from environment variables</text>
+  <line x1="350" y1="226" x2="350" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="920" y1="226" x2="920" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="272" width="1120" height="336" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="298" font-size="12" font-weight="700" letter-spacing="1" fill="#475569">CORE</text>
+  <text class="m" x="112" y="298" font-size="12" fill="#475569">src/core  ·  no Obsidian imports</text>
+  <rect x="60" y="316" width="340" height="112" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="78" y="342" font-size="16" font-weight="700" fill="#0F172A">Sync engine</text>
+  <text class="m" x="78" y="362" font-size="12" fill="#475569">engine.ts · plan.ts</text>
+  <text x="78" y="384" font-size="13" fill="#0F172A">Plan: pushes, pulls, deletes, conflicts</text>
+  <text x="78" y="403" font-size="13" fill="#0F172A">Commit, then pull newer commits</text>
+  <rect x="430" y="316" width="340" height="112" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="448" y="342" font-size="16" font-weight="700" fill="#0F172A">Merge</text>
+  <text class="m" x="448" y="362" font-size="12" fill="#475569">merge.ts</text>
+  <text x="448" y="384" font-size="13" fill="#0F172A">Three-way merge on the last agreed version</text>
+  <text x="448" y="403" font-size="13" fill="#0F172A">Keeps both versions if it cannot merge</text>
+  <rect x="800" y="316" width="340" height="112" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="818" y="342" font-size="16" font-weight="700" fill="#0F172A">Repo</text>
+  <text class="m" x="818" y="362" font-size="12" fill="#475569">repo.ts · lines.ts</text>
+  <text x="818" y="384" font-size="13" fill="#0F172A">Commit log, packs, snapshots, branches</text>
+  <text x="818" y="403" font-size="13" fill="#0F172A">Reads and writes through RemoteStore</text>
+  <rect x="60" y="448" width="340" height="134" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="78" y="474" font-size="16" font-weight="700" fill="#0F172A">Crypto</text>
+  <text class="m" x="78" y="494" font-size="12" fill="#475569">crypto.ts</text>
+  <text x="78" y="516" font-size="13" fill="#0F172A">PBKDF2 → wrapped master key</text>
+  <text x="78" y="535" font-size="13" fill="#0F172A">HKDF sub-keys</text>
+  <text x="78" y="554" font-size="13" fill="#0F172A">AES-256-GCM seal and open</text>
+  <text x="78" y="573" font-size="13" fill="#0F172A">HMAC chunk ids</text>
+  <rect x="430" y="448" width="340" height="134" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="448" y="474" font-size="16" font-weight="700" fill="#0F172A">Chunker and packer</text>
+  <text class="m" x="448" y="494" font-size="12" fill="#475569">chunker.ts · packer.ts · compact.ts</text>
+  <text x="448" y="516" font-size="13" fill="#0F172A">Content-defined chunks</text>
+  <text x="448" y="535" font-size="13" fill="#0F172A">Chunks packed back to back</text>
+  <text x="448" y="554" font-size="13" fill="#0F172A">Small packs compacted</text>
+  <rect x="800" y="448" width="340" height="134" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="818" y="474" font-size="16" font-weight="700" fill="#0F172A">Retention and devices</text>
+  <text class="m" x="818" y="494" font-size="12" fill="#475569">retention.ts · devices.ts</text>
+  <text x="818" y="516" font-size="13" fill="#0F172A">History thinning and cleanup</text>
+  <text x="818" y="535" font-size="13" fill="#0F172A">Garbage collection of unused data</text>
+  <text x="818" y="554" font-size="13" fill="#0F172A">Device heartbeats</text>
+  <line x1="600" y1="610" x2="600" y2="640" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="642" width="1120" height="234" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="60" y="668" font-size="12" font-weight="700" letter-spacing="1" fill="#475569">STORES</text>
+  <text class="m" x="128" y="668" font-size="12" fill="#475569">src/stores</text>
+  <rect x="60" y="684" width="1080" height="58" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="78" y="708" font-size="15" font-weight="700" fill="#0F172A">RemoteStore interface</text>
+  <text class="m" x="78" y="729" font-size="13" fill="#0F172A">get(key, range?)  ·  put(key, data, { ifNoneMatch })  ·  list(prefix, startAfter?)  ·  delete(key)</text>
+  <rect x="60" y="758" width="340" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="78" y="784" font-size="16" font-weight="700" fill="#0F172A">S3 store</text>
+  <text class="m" x="78" y="804" font-size="12" fill="#475569">s3.ts · sigv4.ts</text>
+  <text x="78" y="826" font-size="13" fill="#0F172A">Own SigV4 signing, no SDK</text>
+  <text x="78" y="845" font-size="13" fill="#0F172A">R2, B2, S3, MinIO, Wasabi</text>
+  <rect x="430" y="758" width="340" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="448" y="784" font-size="16" font-weight="700" fill="#0F172A">WebDAV store</text>
+  <text class="m" x="448" y="804" font-size="12" fill="#475569">webdav.ts</text>
+  <text x="448" y="826" font-size="13" fill="#0F172A">Nextcloud, NAS</text>
+  <text x="448" y="845" font-size="13" fill="#0F172A">Server must honour If-None-Match: *</text>
+  <rect x="800" y="758" width="340" height="100" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="818" y="784" font-size="16" font-weight="700" fill="#0F172A">HTTP adapter</text>
+  <text class="m" x="818" y="804" font-size="12" fill="#475569">http.ts</text>
+  <text x="818" y="826" font-size="13" fill="#0F172A">fetch on Node and desktop</text>
+  <text x="818" y="845" font-size="13" fill="#0F172A">requestUrl on mobile</text>
+  <line x1="600" y1="878" x2="600" y2="928" stroke="#F38020" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="620" y="900" font-size="14" font-weight="700" fill="#0F172A">Commit = conditional PUT <tspan class="m" font-weight="400" font-size="13">(If-None-Match: *)</tspan></text>
+  <text x="620" y="919" font-size="13" fill="#475569">log/&lt;seq&gt; is created only if absent: the sequence number is the lock</text>
+  <rect x="40" y="930" width="1120" height="140" rx="14" fill="#FFF4E8" stroke="#F38020" stroke-width="1.5"/>
+  <text x="60" y="956" font-size="12" font-weight="700" letter-spacing="1" fill="#C2570C">REMOTE BUCKET</text>
+  <text x="196" y="956" font-size="12" fill="#475569">Cloudflare R2 or any S3-compatible / WebDAV storage</text>
+  <rect x="60" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="72" y="992" font-size="13" font-weight="700" fill="#0F172A">vault.json</text>
+  <text x="72" y="1012" font-size="12" fill="#475569">wrapped key, settings</text>
+  <rect x="216" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="228" y="992" font-size="13" font-weight="700" fill="#0F172A">log/&lt;seq&gt;</text>
+  <text x="228" y="1012" font-size="12" fill="#475569">commits, small inline</text>
+  <rect x="372" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="384" y="992" font-size="13" font-weight="700" fill="#0F172A">pack/&lt;id&gt;</text>
+  <text x="384" y="1012" font-size="12" fill="#475569">encrypted chunks</text>
+  <rect x="528" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="540" y="992" font-size="13" font-weight="700" fill="#0F172A">snap/&lt;seq&gt;</text>
+  <text x="540" y="1012" font-size="12" fill="#475569">file table snapshot</text>
+  <rect x="684" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="696" y="992" font-size="13" font-weight="700" fill="#0F172A">idx/&lt;seq&gt;</text>
+  <text x="696" y="1012" font-size="12" fill="#475569">history index</text>
+  <rect x="840" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="852" y="992" font-size="13" font-weight="700" fill="#0F172A">dev/&lt;id&gt;</text>
+  <text x="852" y="1012" font-size="12" fill="#475569">device heartbeat</text>
+  <rect x="996" y="970" width="146" height="56" rx="10" fill="#FFFFFF" stroke="#F38020" stroke-width="1.5"/>
+  <text class="m" x="1008" y="992" font-size="13" font-weight="700" fill="#0F172A">pruned</text>
+  <text x="1008" y="1012" font-size="12" fill="#475569">cleanup marker</text>
+  <text x="60" y="1054" font-size="13" fill="#0F172A">Object contents are encrypted and names are opaque; vault.json holds the passphrase-wrapped key and plaintext settings (format, KDF and chunk sizes).</text>
+</svg>
