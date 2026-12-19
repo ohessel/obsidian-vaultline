@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">What Vaultline does</title>
+  <desc id="d">Obsidian devices encrypt the vault on the device and sync it to a Cloudflare R2 bucket that holds only encrypted objects. A command-line tool can restore or export the vault without Obsidian.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#475569"/>
+    </marker>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1100" height="640" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="40" y="52" font-size="22" font-weight="700" fill="#0F172A">What Vaultline does</text>
+  <text x="40" y="78" font-size="14" fill="#475569">Your notes stay readable on your devices and are encrypted before they leave them.</text>
+
+  <!-- Column labels -->
+  <text x="40" y="106" font-size="12" font-weight="700" letter-spacing="1" fill="#7C3AED">YOUR DEVICES</text>
+  <text x="400" y="106" font-size="12" font-weight="700" letter-spacing="1" fill="#059669">ON THE DEVICE</text>
+  <text x="800" y="106" font-size="12" font-weight="700" letter-spacing="1" fill="#C2570C">YOUR STORAGE</text>
+
+  <!-- Device: Mac -->
+  <rect x="40" y="120" width="260" height="140" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" filter="url(#s)"/>
+  <g transform="translate(62,162)" fill="none" stroke="#7C3AED" stroke-width="2">
+    <rect x="0" y="0" width="52" height="34" rx="4" fill="#FFFFFF"/>
+    <path d="M-6 42 H58 L54 38 H-2 Z" fill="#FFFFFF" stroke-linejoin="round"/>
+  </g>
+  <text x="138" y="178" font-size="17" font-weight="700" fill="#0F172A">Mac</text>
+  <text x="138" y="200" font-size="14" fill="#0F172A">Obsidian</text>
+  <text x="138" y="222" font-size="13" fill="#475569">Vault in plain text</text>
+
+  <!-- Device: iPhone -->
+  <rect x="40" y="290" width="260" height="140" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" filter="url(#s)"/>
+  <g transform="translate(76,322)" fill="none" stroke="#7C3AED" stroke-width="2">
+    <rect x="0" y="0" width="30" height="52" rx="6" fill="#FFFFFF"/>
+    <line x1="11" y1="44" x2="19" y2="44" stroke-linecap="round"/>
+  </g>
+  <text x="138" y="348" font-size="17" font-weight="700" fill="#0F172A">iPhone</text>
+  <text x="138" y="370" font-size="14" fill="#0F172A">Obsidian</text>
+  <text x="138" y="392" font-size="13" fill="#475569">Vault in plain text</text>
+
+  <!-- Encryption step -->
+  <rect x="400" y="120" width="300" height="310" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" filter="url(#s)"/>
+  <g transform="translate(420,138)">
+    <path d="M7 12 V8 a7 7 0 0 1 14 0 V12" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="1" y="12" width="26" height="18" rx="4" fill="#059669"/>
+    <circle cx="14" cy="20" r="2.5" fill="#FFFFFF"/>
+  </g>
+  <text x="460" y="160" font-size="18" font-weight="700" fill="#0F172A">Encrypted on the device</text>
+
+  <rect x="420" y="190" width="260" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="438" y="216" font-size="15" font-weight="700" fill="#0F172A">Your passphrase</text>
+  <text x="438" y="237" font-size="13" fill="#475569">unlocks the vault key</text>
+
+  <rect x="420" y="268" width="260" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="438" y="294" font-size="15" font-weight="700" fill="#0F172A">AES-256-GCM</text>
+  <text x="438" y="315" font-size="13" fill="#475569">encrypts every object</text>
+
+  <rect x="420" y="346" width="260" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="438" y="372" font-size="15" font-weight="700" fill="#0F172A">Names, folders, contents</text>
+  <text x="438" y="393" font-size="13" fill="#475569">all encrypted</text>
+
+  <!-- Arrows devices <-> encryption <-> bucket -->
+  <line x1="302" y1="190" x2="398" y2="190" stroke="#475569" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="302" y1="360" x2="398" y2="360" stroke="#475569" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="702" y1="275" x2="798" y2="275" stroke="#475569" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- R2 bucket -->
+  <rect x="800" y="120" width="260" height="310" rx="12" fill="#FFF4E8" stroke="#F38020" stroke-width="1.5" filter="url(#s)"/>
+  <g transform="translate(820,138)" stroke="#F38020" stroke-width="2.5" fill="#FFFFFF">
+    <path d="M1 8 V28 a13 5 0 0 0 26 0 V8"/>
+    <ellipse cx="14" cy="8" rx="13" ry="5"/>
+  </g>
+  <text x="862" y="160" font-size="18" font-weight="700" fill="#0F172A">Cloudflare R2</text>
+  <text x="862" y="180" font-size="13" fill="#475569">S3-compatible bucket</text>
+
+  <rect x="820" y="200" width="220" height="150" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#475569">
+    <text x="838" y="228">pack/k3Xq9d2f7a</text>
+    <text x="838" y="254">pack/7QdE1m0cZb</text>
+    <text x="838" y="280">log/000000000042</text>
+    <text x="838" y="306">snap/000000000040</text>
+    <text x="838" y="332">dev/b81c4e09a7</text>
+  </g>
+  <text x="820" y="378" font-size="14" font-weight="700" fill="#0F172A">Only encrypted objects</text>
+  <text x="820" y="399" font-size="13" fill="#475569">Opaque names, unreadable contents</text>
+
+  <!-- Feature pills -->
+  <rect x="40" y="474" width="210" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="60" cy="498" r="5" fill="#059669"/>
+  <text x="74" y="503" font-size="14" font-weight="700" fill="#0F172A">Live sync</text>
+  <text x="58" y="524" font-size="13" fill="#475569">every few seconds when active</text>
+
+  <rect x="265" y="474" width="210" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="285" cy="498" r="5" fill="#059669"/>
+  <text x="299" y="503" font-size="14" font-weight="700" fill="#0F172A">History and restore</text>
+  <text x="283" y="524" font-size="13" fill="#475569">go back to an earlier time</text>
+
+  <rect x="490" y="474" width="210" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="510" cy="498" r="5" fill="#059669"/>
+  <text x="524" y="503" font-size="14" font-weight="700" fill="#0F172A">Conflicts merged</text>
+  <text x="508" y="524" font-size="13" fill="#475569">or both versions kept</text>
+
+  <!-- CLI -->
+  <line x1="930" y1="432" x2="930" y2="494" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="918" y="468" text-anchor="end" font-size="13" fill="#475569">decrypts with your passphrase</text>
+  <rect x="800" y="496" width="260" height="104" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#s)"/>
+  <g transform="translate(820,516)">
+    <rect x="0" y="0" width="44" height="34" rx="6" fill="#0F172A"/>
+    <path d="M9 11 L17 17 L9 23" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="21" y1="24" x2="33" y2="24" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="880" y="531" font-size="16" font-weight="700" fill="#0F172A">Command-line tool</text>
+  <text x="820" y="573" font-size="13" fill="#475569">Restores or exports the vault</text>
+  <text x="820" y="591" font-size="13" fill="#475569">without Obsidian</text>
+</svg>
