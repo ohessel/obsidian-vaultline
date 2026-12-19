@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'chauduyphanvu/obsidian-coffer'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -34,6 +35,7 @@ jobs:
           path: _site
   deploy:
     needs: build
+    if: github.repository == 'chauduyphanvu/obsidian-coffer'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
