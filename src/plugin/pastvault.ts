@@ -12,7 +12,7 @@ import { MAX_COMPARE_BYTES, asText, sameBytes } from './status.ts';
 import { showDiff, showWhole } from './timemachine.ts';
 import { button, buttonRow, message } from './ui.ts';
 
-export const PAST_VIEW = 'coffer-rewind';
+export const PAST_VIEW = 'vaultline-rewind';
 
 const PAGE = 60;
 /** Files listed at most for what was typed; typing more narrows it. */
@@ -69,7 +69,7 @@ export class PastVaultView extends ItemView {
   async onOpen(): Promise<void> {
     const c = this.contentEl;
     c.empty();
-    c.addClass('coffer-rewind', 'coffer-past');
+    c.addClass('vaultline-rewind', 'coffer-past');
     const top = c.createDiv({ cls: 'coffer-rewind-top' });
     this.timeEl = top.createDiv({ cls: 'coffer-rewind-time' });
     const bar = top.createDiv({ cls: 'coffer-rewind-bar' });

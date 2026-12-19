@@ -981,7 +981,7 @@ export class ShareModal extends Modal {
     // Only a link sealed with a passphrase asks for one. Typing shows or hides the field without drawing the rest again.
     const passphrase = createDiv();
     const showPassphrase = () => passphrase.toggle(!opensAlone(setupCodeFrom(this.code)));
-    const code = field(c, 'Invite link', { value: this.code, multiline: true, placeholder: 'obsidian://coffer?share=…' }, (v) => {
+    const code = field(c, 'Invite link', { value: this.code, multiline: true, placeholder: 'obsidian://vaultline?share=…' }, (v) => {
       this.code = v;
       showPassphrase();
     });

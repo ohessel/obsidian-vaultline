@@ -133,7 +133,7 @@ test('a member’s invite is told apart from sealed codes, travels in the same o
   assert.ok(isMemberInvite(code));
   assert.equal(codeKind(code), 'share');
   const link = setupLink(code);
-  assert.match(link, /^obsidian:\/\/coffer\?share=coffershare3\./);
+  assert.match(link, /^obsidian:\/\/vaultline\?share=coffershare3\./);
   assert.equal(setupCodeFrom(link), code);
   await assert.rejects(decodeInvite(code, 'any', 'V', 'j1'), /not an invite link/, 'never opened as a sealed one');
 
@@ -141,9 +141,9 @@ test('a member’s invite is told apart from sealed codes, travels in the same o
   const { storage: settings, secrets } = storageFromPayload(opened.storage, (base) => `${base}-j1`);
   assert.deepEqual(settings, {
     storageType: 's3', endpoint: 'https://s3.test', region: 'auto', bucket: 'b', prefix: 'family', pathStyle: true, webdavUrl: '', webdavUser: '',
-    accessKeySecret: 'coffer-access-key-j1', secretKeySecret: 'coffer-secret-key-j1', webdavPasswordSecret: '',
+    accessKeySecret: 'vaultline-access-key-j1', secretKeySecret: 'vaultline-secret-key-j1', webdavPasswordSecret: '',
   });
-  assert.deepEqual(secrets, [['coffer-access-key-j1', 'AK'], ['coffer-secret-key-j1', 'SK']]);
+  assert.deepEqual(secrets, [['vaultline-access-key-j1', 'AK'], ['vaultline-secret-key-j1', 'SK']]);
   // Not sealed: whatever is in it is checked to be of the right kind before it reaches settings.
   const odd = storageFromPayload({ storageType: 'ftp', endpoint: 5, pathStyle: 'no', accessKey: 7 }, (b) => b);
   assert.deepEqual([odd.storage.storageType, odd.storage.endpoint, odd.storage.pathStyle, odd.storage.accessKeySecret, odd.secrets], ['s3', '', true, '', []]);

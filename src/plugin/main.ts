@@ -352,7 +352,7 @@ export default class CofferPlugin extends Plugin {
     this.statusEl.onClickEvent(() => this.openStatus());
     this.ribbonEl = this.addRibbonIcon('refresh-cw', 'Sync now', () => (this.problems().length ? this.openStatus() : void this.sync(true)));
     this.registerView(PAST_VIEW, (leaf) => new PastVaultView(leaf, this));
-    this.registerObsidianProtocolHandler('coffer', (params) => {
+    this.registerObsidianProtocolHandler('vaultline', (params) => {
       if (params.setup) new SetupModal(this.app, this, 'join', params.setup).open();
       else if (params.share) new ShareModal(this.app, this, 'join', params.share).open();
     });
@@ -1511,7 +1511,7 @@ export default class CofferPlugin extends Plugin {
   }
 
   private pendingPassphrase(): string {
-    return secretName('coffer-passphrase-next', this.app.vault.getName());
+    return secretName('vaultline-passphrase-next', this.app.vault.getName());
   }
 
   /** Storage opens with `passphrase`: it is the vault's from now on, and a change that waited for that is settled. */

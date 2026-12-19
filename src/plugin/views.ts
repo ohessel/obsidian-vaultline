@@ -221,15 +221,15 @@ export class SettingsTab extends PluginSettingTab {
               },
               text('Folder address', 'Created if missing.', 'webdavUrl', 'https://cloud.example.com/remote.php/dav/files/me/obsidian', webdav),
               text('User name', '', 'webdavUser', '', webdav),
-              secret('Password', '', 'webdavPasswordSecret', 'coffer-webdav-password', webdav),
+              secret('Password', '', 'webdavPasswordSecret', 'vaultline-webdav-password', webdav),
               text('Endpoint', '', 'endpoint', 'https://<account>.r2.cloudflarestorage.com', s3),
               text('Region', '"auto" for Cloudflare R2.', 'region', 'auto', s3),
               text('Bucket', '', 'bucket', '', s3),
               text('Folder in bucket', 'Every device syncing this vault must use the same folder.', 'prefix', '', s3),
-              secret('Access key ID', '', 'accessKeySecret', 'coffer-access-key', s3),
-              secret('Secret access key', '', 'secretKeySecret', 'coffer-secret-key', s3),
+              secret('Access key ID', '', 'accessKeySecret', 'vaultline-access-key', s3),
+              secret('Secret access key', '', 'secretKeySecret', 'vaultline-secret-key', s3),
               toggle('Path-style addresses', 'On for R2, B2, MinIO and most others; off for Amazon S3.', 'pathStyle', s3),
-              secret('Passphrase', 'The one every device uses. Typing here only changes it on this device.', 'passphraseSecret', 'coffer-passphrase'),
+              secret('Passphrase', 'The one every device uses. Typing here only changes it on this device.', 'passphraseSecret', 'vaultline-passphrase'),
               {
                 ...toggle(
                   'Only receive changes',
@@ -385,11 +385,11 @@ export class SettingsTab extends PluginSettingTab {
               siteText('Bucket', '', 'bucket', '', siteS3),
               siteText('Folder in the bucket', 'Can be empty, for the top of the bucket.', 'prefix', '', siteS3),
               siteToggle('Path-style addresses', 'On for R2, B2, MinIO and most others; off for Amazon S3.', 'pathStyle', siteS3),
-              siteSecret('Access key', 'accessKeySecret', 'coffer-access-key', siteS3),
-              siteSecret('Secret key', 'secretKeySecret', 'coffer-secret-key', siteS3),
+              siteSecret('Access key', 'accessKeySecret', 'vaultline-access-key', siteS3),
+              siteSecret('Secret key', 'secretKeySecret', 'vaultline-secret-key', siteS3),
               siteText('Address', 'Created if missing.', 'webdavUrl', 'https://cloud.example.com/remote.php/dav/files/me/website', siteWebdav),
               siteText('User name', '', 'webdavUser', '', siteWebdav),
-              siteSecret('Password', 'webdavPasswordSecret', 'coffer-webdav-password', siteWebdav),
+              siteSecret('Password', 'webdavPasswordSecret', 'vaultline-webdav-password', siteWebdav),
               {
                 name: 'This is where the vault or a shared folder is stored, or a folder that holds it or is inside it.',
                 desc: 'Choose another bucket or folder for the website.',
@@ -723,7 +723,7 @@ class EnterPassphraseModal extends Modal {
     message(c, this.error);
     button(buttonRow(c), 'Save and sync', async () => {
       if (!this.value) return;
-      await this.plugin.setSecret('passphraseSecret', 'coffer-passphrase', this.value, share);
+      await this.plugin.setSecret('passphraseSecret', 'vaultline-passphrase', this.value, share);
       const out = await this.plugin.sync(true, false, true);
       if ((share ? out.shares?.get(share.id) : out)?.problem?.id === 'passphrase') {
         this.error = 'That is not it either.';

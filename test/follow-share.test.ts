@@ -77,7 +77,7 @@ test('a follow link travels in the same obsidian:// link as an invite, opens wit
   assert.ok(isFollowLink(code) && opensAlone(code));
   assert.equal(codeKind(code), 'share');
   const link = setupLink(code);
-  assert.match(link, /^obsidian:\/\/coffer\?share=cofferfollow1\./);
+  assert.match(link, /^obsidian:\/\/vaultline\?share=cofferfollow1\./);
   assert.equal(setupCodeFrom(link), code);
   await assert.rejects(decodeInvite(code, 'any', 'V', 'j1'), /not an invite link/);
 });
