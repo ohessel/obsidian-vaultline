@@ -138,9 +138,9 @@ test('setup codes carry storage settings and keys under the passphrase', async (
   assert.deepEqual(settings, {
     storageType: 's3', endpoint: ' https://s3.example.com ', region: ' ', bucket: 'bkt ', prefix: 'my vault', pathStyle: true,
     webdavUrl: '', webdavUser: '',
-    accessKeySecret: id('coffer-access-key'), secretKeySecret: id('coffer-secret-key'), webdavPasswordSecret: '', passphraseSecret: id('coffer-passphrase'),
+    accessKeySecret: id('vaultline-access-key'), secretKeySecret: id('vaultline-secret-key'), webdavPasswordSecret: '', passphraseSecret: id('vaultline-passphrase'),
   });
-  assert.deepEqual(stored, [[id('coffer-access-key'), 'AKID'], [id('coffer-secret-key'), 'SECRET'], [id('coffer-passphrase'), 'vault pass']]);
+  assert.deepEqual(stored, [[id('vaultline-access-key'), 'AKID'], [id('vaultline-secret-key'), 'SECRET'], [id('vaultline-passphrase'), 'vault pass']]);
   await assert.rejects(decodeSetupCode(code, 'wrong', 'My Notes'), /Wrong passphrase/);
 });
 
@@ -156,8 +156,8 @@ test('each vault gets its own secret names, because a phone keeps one keychain f
     ids.push(...secrets.map(([name]) => name));
   }
   assert.equal(new Set(ids).size, ids.length);
-  assert.match(secretName('coffer-passphrase', 'Coffer Test'), /^coffer-passphrase-coffer-test-[a-z0-9]+$/);
-  assert.equal(secretName('coffer-passphrase', 'Coffer Test'), secretName('coffer-passphrase', 'Coffer Test'));
+  assert.match(secretName('vaultline-passphrase', 'Coffer Test'), /^vaultline-passphrase-coffer-test-[a-z0-9]+$/);
+  assert.equal(secretName('vaultline-passphrase', 'Coffer Test'), secretName('vaultline-passphrase', 'Coffer Test'));
 });
 
 test('settings: a cleared or invalid number field changes nothing', () => {
@@ -208,7 +208,7 @@ test('a setup link carries the setup code, and either can be pasted', () => {
   const code = 'coffer1.abc+/=def';
   assert.equal(setupCodeFrom(setupLink(code)), code);
   assert.equal(setupCodeFrom(`  ${code}\n`), code);
-  assert.match(setupLink(code), /^obsidian:\/\/coffer\?setup=coffer1\.abc%2B%2F%3Ddef$/);
+  assert.match(setupLink(code), /^obsidian:\/\/vaultline\?setup=coffer1\.abc%2B%2F%3Ddef$/);
 });
 
 const share = (over: Partial<Share> & Pick<Share, 'id' | 'folder'>): Share =>
@@ -348,18 +348,18 @@ test('an invite to a shared folder is a setup code of its own kind, opened with 
   assert.equal(codeKind(` ${vault}`), 'vault');
   assert.equal(codeKind('hello'), undefined);
   assert.ok(!invite.includes('SECRET'));
-  assert.match(setupLink(invite), /^obsidian:\/\/coffer\?share=coffershare2\./);
+  assert.match(setupLink(invite), /^obsidian:\/\/vaultline\?share=coffershare2\./);
   assert.equal(setupCodeFrom(setupLink(invite)), invite);
   assert.match(setupLink(vault), /\?setup=/);
 
   const { storage, secrets, folder } = await decodeInvite(`${invite}\n`, 'share pass', 'My Notes', 'j9');
   const id = (base: string) => shareSecretName(base, 'My Notes', 'j9');
   assert.equal(folder, 'Work');
-  assert.deepEqual([storage.endpoint, storage.bucket, storage.prefix, storage.accessKeySecret, storage.passphraseSecret], ['https://s3.example.com', 'bkt', 'team', id('coffer-access-key'), id('coffer-passphrase')]);
-  assert.deepEqual(secrets, [[id('coffer-access-key'), 'AKID'], [id('coffer-secret-key'), 'SECRET'], [id('coffer-passphrase'), 'share pass']]);
+  assert.deepEqual([storage.endpoint, storage.bucket, storage.prefix, storage.accessKeySecret, storage.passphraseSecret], ['https://s3.example.com', 'bkt', 'team', id('vaultline-access-key'), id('vaultline-passphrase')]);
+  assert.deepEqual(secrets, [[id('vaultline-access-key'), 'AKID'], [id('vaultline-secret-key'), 'SECRET'], [id('vaultline-passphrase'), 'share pass']]);
   for (const [name] of secrets) assert.match(name, /^[a-z0-9-]{1,64}$/);
-  assert.notEqual(id('coffer-passphrase'), secretName('coffer-passphrase', 'My Notes'), "a share's secrets never replace the vault's");
-  assert.notEqual(id('coffer-passphrase'), shareSecretName('coffer-passphrase', 'My Notes', 'k1'));
+  assert.notEqual(id('vaultline-passphrase'), secretName('vaultline-passphrase', 'My Notes'), "a share's secrets never replace the vault's");
+  assert.notEqual(id('vaultline-passphrase'), shareSecretName('vaultline-passphrase', 'My Notes', 'k1'));
 
   await assert.rejects(decodeInvite(invite, 'vault pass', 'My Notes', 'j9'), /Wrong passphrase/);
   await assert.rejects(decodeInvite(vault, 'vault pass', 'My Notes', 'j9'), /setup link for a whole vault/);
@@ -395,8 +395,8 @@ test('a link that did not open says what can be told: the passphrase, or that th
 });
 
 test('a link cut inside a percent escape is a damaged code, not a crash', () => {
-  assert.equal(setupCodeFrom('obsidian://coffer?setup=coffer2.AAk%E0%A4%A'), 'coffer2.AAk%E0%A4%A');
-  assert.equal(setupCodeFrom('obsidian://coffer?setup=coffer2.AAk%41'), 'coffer2.AAkA');
+  assert.equal(setupCodeFrom('obsidian://vaultline?setup=coffer2.AAk%E0%A4%A'), 'coffer2.AAk%E0%A4%A');
+  assert.equal(setupCodeFrom('obsidian://vaultline?setup=coffer2.AAk%41'), 'coffer2.AAkA');
 });
 
 test('settings: a restore\'s removals are kept across restarts, and settings saved before them load with none', () => {

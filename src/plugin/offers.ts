@@ -103,7 +103,7 @@ export function shareFromOffer(offer: Offer, vault: string): { share: Share; sec
   const { storage, secrets } = offer.followUrl ? { storage: {}, secrets: [] as [string, string][] } : storageFromPayload(offer.storage, name);
   const share = shareWith({ ...storage, id: offer.id, folder: offer.folder, readOnly: offer.readOnly, role: offer.role, followUrl: offer.followUrl ?? '' });
   if (offer.passphrase) {
-    share.passphraseSecret = name('coffer-passphrase');
+    share.passphraseSecret = name('vaultline-passphrase');
     secrets.push([share.passphraseSecret, offer.passphrase]);
   }
   if (offer.member) {

@@ -57,17 +57,17 @@ test('codes made by 0.1 and 0.2 still open', async () => {
   assert.deepEqual(settings, {
     storageType: 's3', endpoint: 'https://fixture.example.com', region: 'auto', bucket: 'fixture-bucket', prefix: 'fixture-prefix', pathStyle: true,
     webdavUrl: '', webdavUser: '',
-    accessKeySecret: id('coffer-access-key'), secretKeySecret: id('coffer-secret-key'), webdavPasswordSecret: '', passphraseSecret: id('coffer-passphrase'),
+    accessKeySecret: id('vaultline-access-key'), secretKeySecret: id('vaultline-secret-key'), webdavPasswordSecret: '', passphraseSecret: id('vaultline-passphrase'),
   });
-  assert.deepEqual(secrets, [[id('coffer-access-key'), 'AKIDFIXTURE'], [id('coffer-secret-key'), 'SECRETFIXTURE'], [id('coffer-passphrase'), 'fixture vault pass']]);
+  assert.deepEqual(secrets, [[id('vaultline-access-key'), 'AKIDFIXTURE'], [id('vaultline-secret-key'), 'SECRETFIXTURE'], [id('vaultline-passphrase'), 'fixture vault pass']]);
   await assert.rejects(decodeSetupCode(V1_VAULT, 'fixture share pass', 'Fixture Vault'), WrongPassphraseError);
   assert.equal((await decodeSetupCode(V1_VAULT.slice('coffer1.'.length), 'fixture vault pass', 'Fixture Vault')).secrets.length, 3, 'a code pasted without its prefix opens as before');
 
   const sid = (base: string) => shareSecretName(base, 'Fixture Vault', 'f1');
   const invite = await decodeInvite(`${V1_INVITE}\n`, 'fixture share pass', 'Fixture Vault', 'f1');
   assert.equal(invite.folder, 'Fixture');
-  assert.deepEqual([invite.storage.endpoint, invite.storage.bucket, invite.storage.prefix, invite.storage.accessKeySecret, invite.storage.passphraseSecret], ['https://fixture.example.com', 'fixture-bucket', 'fixture-share', sid('coffer-access-key'), sid('coffer-passphrase')]);
-  assert.deepEqual(invite.secrets, [[sid('coffer-access-key'), 'AKIDFIXTURE'], [sid('coffer-secret-key'), 'SECRETFIXTURE'], [sid('coffer-passphrase'), 'fixture share pass']]);
+  assert.deepEqual([invite.storage.endpoint, invite.storage.bucket, invite.storage.prefix, invite.storage.accessKeySecret, invite.storage.passphraseSecret], ['https://fixture.example.com', 'fixture-bucket', 'fixture-share', sid('vaultline-access-key'), sid('vaultline-passphrase')]);
+  assert.deepEqual(invite.secrets, [[sid('vaultline-access-key'), 'AKIDFIXTURE'], [sid('vaultline-secret-key'), 'SECRETFIXTURE'], [sid('vaultline-passphrase'), 'fixture share pass']]);
   await assert.rejects(decodeInvite(V1_INVITE, 'fixture vault pass', 'Fixture Vault', 'f1'), WrongPassphraseError);
   await assert.rejects(decodeInvite(V1_VAULT, 'fixture vault pass', 'Fixture Vault', 'f1'), /setup link for a whole vault/);
   await assert.rejects(decodeSetupCode(V1_INVITE, 'fixture share pass', 'Fixture Vault'), /invite link to a shared folder/);
@@ -179,7 +179,7 @@ test('links and invites of both versions round-trip through setupLink and setupC
     assert.equal(codeKind(code), kinds[i]);
     assert.equal(codeKind(`  ${code}\n`), kinds[i]);
     const link = setupLink(code);
-    assert.match(link, new RegExp(`^obsidian://coffer\\?${kinds[i] === 'share' ? 'share' : 'setup'}=coffer`));
+    assert.match(link, new RegExp(`^obsidian://vaultline\\?${kinds[i] === 'share' ? 'share' : 'setup'}=coffer`));
     assert.equal(setupCodeFrom(link), code);
     assert.equal(setupCodeFrom(`  ${code}\n`), code);
   });

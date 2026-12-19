@@ -569,9 +569,9 @@ export function cleanupDue(s: Pick<Settings, 'autoCleanDays' | 'lastCleanup'>, n
 const SETUP_FIELDS = ['storageType', 'endpoint', 'region', 'bucket', 'prefix', 'pathStyle', 'webdavUrl', 'webdavUser'] as const;
 /** Field in the code, setting that names the secret, secret name used on the receiving device. */
 const SETUP_SECRETS = [
-  ['accessKey', 'accessKeySecret', 'coffer-access-key'],
-  ['secretKey', 'secretKeySecret', 'coffer-secret-key'],
-  ['webdavPassword', 'webdavPasswordSecret', 'coffer-webdav-password'],
+  ['accessKey', 'accessKeySecret', 'vaultline-access-key'],
+  ['secretKey', 'secretKeySecret', 'vaultline-secret-key'],
+  ['webdavPassword', 'webdavPasswordSecret', 'vaultline-webdav-password'],
 ] as const;
 
 const VAULT_CODE = 'coffer2.';
@@ -687,7 +687,7 @@ async function openCode(code: string, passphrase: string, name: (base: string) =
   const settings: Record<string, unknown> = { ...storage };
   const invite = typeof p.folder === 'string';
   if (invite && p.readOnly === true) settings.readOnly = true;
-  settings.passphraseSecret = passphrase ? name('coffer-passphrase') : '';
+  settings.passphraseSecret = passphrase ? name('vaultline-passphrase') : '';
   if (passphrase) secrets.push([settings.passphraseSecret as string, passphrase]);
   return { settings, secrets, folder: invite ? (p.folder as string) : '', member: ownerKeysFrom(p) };
 }
@@ -814,7 +814,7 @@ export function describeStorage(s: Place): string {
 export const folderFor = (vaultName: string) => vaultName.trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'vault';
 
 /** A link that opens Obsidian on the other device with the setup code, or the invite, filled in. */
-export const setupLink = (code: string) => `obsidian://coffer?${codeKind(code) === 'share' ? 'share' : 'setup'}=${encodeURIComponent(code)}`;
+export const setupLink = (code: string) => `obsidian://vaultline?${codeKind(code) === 'share' ? 'share' : 'setup'}=${encodeURIComponent(code)}`;
 
 /** The code inside whatever was pasted: the code itself, a setup link or an invite link. */
 export function setupCodeFrom(text: string): string {

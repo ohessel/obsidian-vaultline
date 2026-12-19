@@ -1,10 +1,10 @@
 {
-  "id": "coffer",
-  "name": "Coffer",
+  "id": "vaultline",
+  "name": "Vaultline",
   "version": "0.13.0",
   "minAppVersion": "1.13.1",
-  "description": "Sync your vault, share folders and publish notes as a website through storage you control: S3, Cloudflare R2, Backblaze B2, MinIO or WebDAV. End-to-end encrypted, with three-way merges and version history.",
-  "author": "chauduyphanvu",
-  "authorUrl": "https://github.com/chauduyphanvu",
+  "description": "End-to-end encrypted sync to S3-compatible storage. Fork of Coffer.",
+  "author": "ohessel (fork of Coffer by chauduyphanvu)",
+  "authorUrl": "https://github.com/ohessel",
   "isDesktopOnly": false
 }

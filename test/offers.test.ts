@@ -76,7 +76,7 @@ test('an offer of a folder shared with a passphrase carries its storage, keys an
 
   const { share: added, secrets } = shareFromOffer(offer, 'Notes');
   const name = (base: string) => shareSecretName(base, 'Notes', 'f4m1ly00');
-  assert.deepEqual(secrets, [[name('coffer-access-key'), 'AK'], [name('coffer-secret-key'), 'SK'], [name('coffer-passphrase'), 'share passphrase']]);
+  assert.deepEqual(secrets, [[name('vaultline-access-key'), 'AK'], [name('vaultline-secret-key'), 'SK'], [name('vaultline-passphrase'), 'share passphrase']]);
   assert.deepEqual(
     [added.id, added.folder, added.endpoint, added.bucket, added.prefix, added.readOnly, added.role, added.memberKeysSecret, added.followUrl, added.offerPending],
     ['f4m1ly00', 'Family', 'https://s3.test', 'b', 'family', true, '', '', '', ''],

@@ -2169,7 +2169,7 @@ test('cli join: what it refuses leaves the invite unused and nothing behind', as
 test('cli join: takes the link from standard input or COFFER_LINK, bare or in the obsidian:// link the plugin copies', async () => {
   const h = await memberHarness();
   try {
-    const wrapped = (code: string) => `obsidian://coffer?share=${encodeURIComponent(code)}`;
+    const wrapped = (code: string) => `obsidian://vaultline?share=${encodeURIComponent(code)}`;
     const lan = h.device('lan');
     const r = await bareAsync(['join', '-', `--vault=${lan.vault}`, `--config=${lan.config}`], MEMBER_ENV, undefined, `${wrapped(await h.link('Lan', 'write'))}\n`);
     assert.equal(r.status, 0, r.stderr);

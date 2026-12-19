@@ -15,7 +15,7 @@ import { button, buttonRow, choice, field, message, passphraseFields } from './u
 type Step = 'start' | 'provider' | 'storage' | 'passphrase' | 'join' | 'syncing' | 'done';
 
 /** What setup stores, the same secrets a setup code fills in; `secretName` makes each name this vault's own. */
-export const IDS = { access: 'coffer-access-key', secret: 'coffer-secret-key', password: 'coffer-webdav-password', passphrase: 'coffer-passphrase' };
+export const IDS = { access: 'vaultline-access-key', secret: 'vaultline-secret-key', password: 'vaultline-webdav-password', passphrase: 'vaultline-passphrase' };
 
 /** The keys typed into the storage form. Kept apart from settings until they are stored as secrets. */
 export interface Keys {
@@ -279,7 +279,7 @@ export class SetupModal extends Modal {
     const c = this.contentEl;
     this.setTitle('Join your synced vault');
     this.intro('On a device that already syncs, open Settings → Coffer and tap "Copy setup link". Paste it here, or open the link on this device.');
-    const code = field(c, 'Setup link', { value: this.code, multiline: true, placeholder: 'obsidian://coffer?setup=…' }, (v) => (this.code = v));
+    const code = field(c, 'Setup link', { value: this.code, multiline: true, placeholder: 'obsidian://vaultline?setup=…' }, (v) => (this.code = v));
     code.addClass('coffer-code');
     const paste = buttonRow(c);
     button(paste, 'Paste', async () => {
