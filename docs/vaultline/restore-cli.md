@@ -120,4 +120,4 @@ Notes:
 
 ## Regular backups
 
-Run `export` on a schedule into a new folder each time, and `verify` now and then. A copy made this way holds your notes unencrypted, so keep it somewhere you trust.
+Run `export` on a schedule into a new folder each time, and `verify` now and then. A copy made this way holds your notes unencrypted, so keep it somewhere you trust. For a routine backup, use the encrypted copy of the bucket described in [Backing up your vault bucket](backup.md) instead.
