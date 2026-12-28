@@ -15,6 +15,7 @@ Vaultline is a fork of [Coffer](https://github.com/chauduyphanvu/obsidian-coffer
 | [Set up Cloudflare R2](setup-r2.md) | Bucket, API token, Account ID, free tier, several vaults in one bucket |
 | [Getting started](getting-started.md) | Install, first device, more devices, passphrase, first sync |
 | [Restore and the command line](restore-cli.md) | The CLI, `export`, `verify`, `status`, restoring without Obsidian |
+| [Backing up your vault bucket](backup.md) | A second encrypted copy with rclone, on a NAS or another S3 provider, and a restore drill |
 | [FAQ](faq.md) | Costs, mobile limits, conflicts, history, what the storage provider sees |
 
 ## Name and status
