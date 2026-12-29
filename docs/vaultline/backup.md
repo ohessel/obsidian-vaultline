@@ -67,7 +67,7 @@ backups/vaultline/
     2026-12-14/
 ```
 
-`current/` is a mirror, and `archive/` is the extra history. The `archive/` folder grows over time. Delete old dated folders when you no longer need them.
+`current/` is a mirror, and `archive/` is the extra history. Vaultline rarely deletes or rewrites objects, so most dated folders stay small; they grow when old history is cleaned up. Delete old dated folders when you no longer need them.
 
 In addition to that, keep snapshots on the target:
 
@@ -235,7 +235,7 @@ docker run --rm \
   --backup-dir /data/archive/$(date +%Y-%m-%d)
 ```
 
-The paths depend on your NAS. Here the NAS stores the files directly, so you do not need the `nas` remote. Without containers, run the script from a Mac or Linux machine, as above.
+The paths depend on your NAS. Here the NAS stores the files directly, so you do not need the `nas` remote. When the target is a local path, give `--backup-dir` as an absolute path too. Without containers, run the script from a Mac or Linux machine, as above.
 
 ### Know when it fails
 
@@ -274,7 +274,7 @@ The CLI can read a plain folder as storage. A mounted SMB share is such a folder
 
    - `path` is the mirror on the NAS. Add the **Folder in bucket** you use in the app, or leave `/<FOLDER>` out if your vault is at the top of the bucket.
    - `"readOnly": true` makes this config only read.
-   - Check first that the share is mounted: `ls /Volumes/backups/vaultline/current/<FOLDER>` must list `vault.json`. A new config like this one creates a missing folder instead of stopping, and then finds no vault.
+   - If the share is not mounted, `status`, `verify` and `export` stop with an error that says the storage folder is missing, and they create nothing. A quick check first: `ls /Volumes/backups/vaultline/current/<FOLDER>` must list `vault.json`.
 
 3. Enter the passphrase without it showing on screen:
 
